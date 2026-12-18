@@ -213,12 +213,12 @@ Se conservan como temas de exploración, fuera del primer laboratorio:
 - [x] Propósito y alcance discutidos.
 - [x] Repositorio Git local creado.
 - [x] Diseño del primer laboratorio documentado.
-- [ ] Revisión de esta especificación.
-- [ ] Plan de implementación, incluida verificación de compatibilidad con Floci.
-- [ ] Versión vulnerable implementada y experimento verificado.
+- [x] Revisión de esta especificación.
+- [x] Plan de implementación, incluida verificación de compatibilidad con Floci.
+- [x] Versión vulnerable implementada y experimento verificado.
 - [ ] Versión recuperable implementada y experimentos verificados.
 
-Todavía no existe código de producto ni infraestructura ejecutable en este repositorio.
+La [guía del laboratorio](LAB-01.md) describe la implementación y las pruebas de la primera versión.
 
 ## 12. Arquitectura C4
 
