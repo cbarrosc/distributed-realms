@@ -3,7 +3,6 @@ package lab;
 import software.amazon.awssdk.services.dynamodb.model.TransactionCanceledException;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
-import java.util.Map;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.web.bind.annotation.*;
@@ -12,10 +11,8 @@ import static lab.Event.Kind.*;
 @SpringBootApplication
 @RestController
 public class Quest implements AutoCloseable {
-    public static void main(String[] args) {
-        var app = new SpringApplication(Quest.class);
-        app.setDefaultProperties(Map.of("server.port", "8080", "server.address", "127.0.0.1"));
-        app.run(args);
+    static void main(String[] args) {
+        SpringApplication.run(Quest.class, args);
     }
 
     private final Store store = new Store("realms-quest");

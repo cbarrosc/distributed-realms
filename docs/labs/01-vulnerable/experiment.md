@@ -40,7 +40,7 @@ chmod +x "$dir/floci"
 "$dir/floci"
 ```
 
-Con Docker disponible puedes usar `docker compose up -d`. La configuración expone 4566 en loopback. En el entorno de desarrollo se validó con `docker compose config -q`. El daemon no estaba disponible para ejecutar esa variante.
+Con Docker disponible puedes usar `docker compose up -d`. Desde la versión 1.1 Compose también incluye la consola en 4500. Consulta la [guía con Task](../../getting-started.md) para ejecutar esa variante.
 
 ## Ensayo automático
 
@@ -87,7 +87,7 @@ Repite la consulta hasta ver COMPLETED, 100 XP y una poción. Repetir `iniciar n
 4. Busca RECEIVED con el mismo messageId y contador de recepción mayor que uno, luego DUPLICATE y ACK. Si no llega en 60 segundos, considera el ensayo inconcluso.
 5. Ejecuta `consultar fallo1 lin`. Debes ver XP_PENDING, 100 XP y cero pociones. Verifica que para fallo1 solo hubo un COMMIT en Hero y ninguna línea PUBLISHED de ExperienceGranted durante el ensayo.
 
-Al repetir, usa nuevos identificadores de recompensa y héroe y ajusta PAUSE_REWARD. Detén los procesos con Ctrl+C y, si usaste Compose, ejecuta `docker compose down`. Trata los datos del emulador como temporales.
+Al repetir, usa nuevos identificadores de recompensa y héroe y ajusta PAUSE_REWARD. Detén los procesos con Ctrl+C y, si usaste Compose, ejecuta `docker compose down`. Desde la versión 1.1, Compose conserva los datos en un volumen local.
 
 ## Interpretación
 

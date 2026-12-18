@@ -4,11 +4,16 @@ Laboratorio de sistemas distribuidos para explorar **consistencia, fallos parcia
 
 El dominio usa una recompensa de misión RPG como ejemplo: conceder experiencia y entregar un objeto mediante tres servicios independientes. El objetivo es comprender y demostrar garantías distribuidas; no construir un RPG funcional ni enseñar programación.
 
+## Inicio rápido con Task
+
+En Linux con JDK 25, Python 3.9+, Task y Docker Compose v2, ejecuta `task doctor`, `task up` y `task infra:ui`. Sigue la [guía manual](docs/getting-started.md) para reproducir la caída de Hero. Usa `task down` al terminar.
+
 ## Catálogo de laboratorios
 
 | Laboratorio | Código y versión | Documentación |
 | --- | --- | --- |
 | 01 · Saga vulnerable | [Código](https://github.com/cbarrosc/distributed-realms/tree/lab-01-vulnerable) · [Release](https://github.com/cbarrosc/distributed-realms/releases/tag/lab-01-vulnerable) | [Experimento](docs/labs/01-vulnerable/experiment.md) · [Hallazgos](docs/labs/01-vulnerable/findings.md) |
+| 01.1 · Herramientas | [Taskfile](Taskfile.yml) · [Compose](compose.yaml) | [Guía manual](docs/getting-started.md) · [Operación](docs/tooling.md) |
 
 [Plan de mejora pendiente de aprobación](https://github.com/cbarrosc/distributed-realms/issues/1) · [Estrategia de versiones](docs/versions.md)
 

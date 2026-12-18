@@ -3,3 +3,23 @@ services:
     image: floci/floci:2.7.0
     ports:
       - "127.0.0.1:4566:4566"
+    environment:
+      FLOCI_STORAGE_MODE: persistent
+      FLOCI_STORAGE_PERSISTENT_PATH: /app/data
+    volumes:
+      - lab-data:/app/data
+
+  ui:
+    image: floci/floci-ui:0.11.0
+    depends_on: [floci]
+    ports:
+      - "127.0.0.1:4500:4500"
+    environment:
+      FLOCI_CLOUD: aws
+      FLOCI_ENDPOINT: http://floci:4566
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+
+volumes:
+  lab-data:

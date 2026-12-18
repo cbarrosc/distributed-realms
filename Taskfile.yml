@@ -1,0 +1,183 @@
+version: '3'
+
+tasks:
+  default:
+    cmds: [task --list]
+    silent: true
+
+  doctor:
+    desc: Verificar dependencias y puertos
+    cmds: [python3 scripts/services.py doctor]
+
+  build:
+    desc: Empaquetar los tres JAR
+    cmds: [./mvnw -q package -DskipTests]
+
+  test:
+    desc: Ejecutar pruebas Java
+    cmds: [./mvnw verify]
+
+  up:
+    desc: Preparar infraestructura y servicios
+    cmds:
+      - task: prepare
+      - task: services:up
+
+  prepare:
+    internal: true
+    deps: [build, 'infra:up']
+
+  down:
+    desc: Detener los servicios y conservar los datos
+    cmds:
+      - task: services:stop
+      - task: infra:down
+
+  restart:
+    desc: Reiniciar todo el laboratorio sin barrera
+    cmds:
+      - task: down
+      - task: up
+
+  status:
+    desc: Mostrar el estado de infraestructura y servicios
+    cmds: [python3 scripts/services.py status]
+
+  logs:
+    desc: Seguir los registros Java
+    cmds: [tail -n 15 -F .lab/logs/quest .lab/logs/hero .lab/logs/inventory]
+
+  reset:
+    desc: Eliminar el volumen de datos del laboratorio
+    prompt: ¿Detener los servicios y eliminar las tablas y colas locales de este proyecto?
+    cmds:
+      - task: services:stop
+      - docker compose down -v
+
+  infra:up:
+    desc: Iniciar Floci y su consola
+    cmds:
+      - docker compose up -d
+      - task: infra:health
+
+  infra:health:
+    desc: Esperar la conexión de la consola con Floci
+    cmds: [python3 scripts/services.py health]
+
+  infra:down:
+    desc: Detener solo la infraestructura
+    cmds: [docker compose down]
+
+  infra:logs:
+    desc: Seguir los registros de Compose
+    cmds: [docker compose logs -f]
+
+  infra:ui:
+    desc: Abrir Floci UI en el navegador
+    cmds:
+      - task: infra:health
+      - echo http://127.0.0.1:4500
+      - python3 -m webbrowser -t http://127.0.0.1:4500
+
+  services:up:
+    desc: Iniciar servicios Java ya compilados
+    cmds: [python3 scripts/services.py up]
+
+  services:stop:
+    desc: Detener solo los procesos Java del laboratorio
+    cmds: [python3 scripts/services.py stop]
+
+  lab:01:
+    desc: Verificar el laboratorio con consumidores aislados
+    cmds:
+      - task: prepare
+      - python3 scripts/services.py experiment
+
+  lab:01:manual:
+    desc: Preparar la barrera de Hero para REWARD sin enviar la recompensa
+    requires:
+      vars: [REWARD]
+    cmds:
+      - task: prepare
+      - python3 scripts/services.py manual all {{.REWARD | shellQuote}}
+
+  reward:
+    desc: Iniciar una recompensa con HERO y REWARD
+    requires:
+      vars: [HERO, REWARD]
+    cmds:
+      - python3 scripts/rewards.py reward {{.HERO | shellQuote}} {{.REWARD | shellQuote}}
+
+  inspect:
+    desc: Consultar una recompensa con HERO y REWARD
+    requires:
+      vars: [HERO, REWARD]
+    cmds:
+      - python3 scripts/rewards.py inspect {{.HERO | shellQuote}} {{.REWARD | shellQuote}}
+
+  watch:
+    desc: Observar cada dos segundos una recompensa con HERO y REWARD
+    requires:
+      vars: [HERO, REWARD]
+    cmds:
+      - python3 scripts/rewards.py watch {{.HERO | shellQuote}} {{.REWARD | shellQuote}}
+
+  hero:up:
+    desc: Iniciar hero
+    cmds: [python3 scripts/services.py up hero]
+
+  hero:stop:
+    desc: Detener hero
+    cmds: [python3 scripts/services.py stop hero]
+
+  hero:kill:
+    desc: Simular una caída de hero
+    cmds: [python3 scripts/services.py kill hero]
+
+  hero:restart:
+    desc: Reiniciar hero
+    cmds: [python3 scripts/services.py restart hero]
+
+  hero:logs:
+    desc: Seguir los logs de hero
+    cmds: [tail -n 20 -F .lab/logs/hero]
+
+  inventory:up:
+    desc: Iniciar inventory
+    cmds: [python3 scripts/services.py up inventory]
+
+  inventory:stop:
+    desc: Detener inventory
+    cmds: [python3 scripts/services.py stop inventory]
+
+  inventory:kill:
+    desc: Simular una caída de inventory
+    cmds: [python3 scripts/services.py kill inventory]
+
+  inventory:restart:
+    desc: Reiniciar inventory
+    cmds: [python3 scripts/services.py restart inventory]
+
+  inventory:logs:
+    desc: Seguir los logs de inventory
+    cmds: [tail -n 20 -F .lab/logs/inventory]
+
+  quest:up:
+    desc: Iniciar quest
+    cmds: [python3 scripts/services.py up quest]
+
+  quest:stop:
+    desc: Detener quest
+    cmds: [python3 scripts/services.py stop quest]
+
+  quest:kill:
+    desc: Simular una caída de quest
+    cmds: [python3 scripts/services.py kill quest]
+
+  quest:restart:
+    desc: Reiniciar quest
+    cmds: [python3 scripts/services.py restart quest]
+
+  quest:logs:
+    desc: Seguir los logs de quest
+    cmds: [tail -n 20 -F .lab/logs/quest]
