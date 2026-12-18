@@ -4,6 +4,14 @@ Laboratorio de sistemas distribuidos para explorar **consistencia, fallos parcia
 
 El dominio usa una recompensa de misión RPG como ejemplo: conceder experiencia y entregar un objeto mediante tres servicios independientes. El objetivo es comprender y demostrar garantías distribuidas; no construir un RPG funcional ni enseñar programación.
 
+## Catálogo de laboratorios
+
+| Laboratorio | Código y versión | Documentación |
+| --- | --- | --- |
+| 01 · Saga vulnerable | [Código](https://github.com/cbarrosc/distributed-realms/tree/lab-01-vulnerable) · [Release](https://github.com/cbarrosc/distributed-realms/releases/tag/lab-01-vulnerable) | [Experimento](docs/labs/01-vulnerable/experiment.md) · [Hallazgos](docs/labs/01-vulnerable/findings.md) |
+
+[Plan de mejora pendiente de aprobación](https://github.com/cbarrosc/distributed-realms/issues/1) · [Estrategia de versiones](docs/versions.md)
+
 ## Primer laboratorio
 
 Una saga orquestada coordina una recompensa entre tres procesos:
@@ -47,7 +55,7 @@ La meta es un único efecto de negocio pese a reentregas; no se promete entrega 
 
 Cada experimento tendrá una predicción, puntos de interrupción controlados, evidencia observable y criterios de aceptación. Se comprobarán XP, objetos, estado de saga y publicaciones pendientes.
 
-La versión verificada de la fase 1 se conserva en la etiqueta local `lab-01-vulnerable`. La fase 2 está pendiente.
+La versión verificada de la fase 1 se conserva en la etiqueta `lab-01-vulnerable`. La fase 2 está pendiente.
 
 ## Alcance y siguientes temas
 
