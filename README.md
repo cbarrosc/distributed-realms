@@ -66,10 +66,26 @@ La versión verificada de la fase 1 se conserva en la etiqueta `lab-01-vulnerabl
 
 El primer laboratorio usa una misión ya cumplida, XP fija e inventario con capacidad suficiente. No incluye combate, clases, niveles ni interfaz de juego.
 
-Se explorarán después compensaciones, timeouts, coreografía, Event Sourcing, CQRS, concurrencia bajo carga y distribución con EventBridge y SNS.
+## Roadmap
 
-## Estado del proyecto
+Cada fase parte de una pregunta de arquitectura distribuida y termina con un experimento reproducible. La [especificación](distributed_realms_plan.md) describe las garantías. El orden posterior a la fase 02 es tentativo.
 
-**Fase 1 implementada.** Sigue la [guía de reproducción manual y automática](LAB-01.md) para compilar los servicios y comprobar el fallo con Floci 2.7.0.
+| Fase | Pregunta y experimento | Estado |
+| --- | --- | --- |
+| 01 · Saga vulnerable | ¿Qué se pierde si Hero cae entre guardar la XP y publicar el resultado? | [Verificada](https://github.com/cbarrosc/distributed-realms/releases/tag/lab-01-vulnerable) |
+| 01.1 · Operación | ¿Podemos observar y repetir el mismo fallo con Task y Floci UI? | [Estable](https://github.com/cbarrosc/distributed-realms/releases/tag/lab-01.1-tooling) |
+| 02 · Transactional Outbox | ¿Cómo recuperar el envío incluso sin reentrega del comando? Comparar la caída antes de publicar y después de enviar, con duplicados y publicadores concurrentes. | [En discusión, sin implementar](https://github.com/cbarrosc/distributed-realms/issues/1) |
+| 03 · Compensaciones | ¿Qué hacer ante inventario lleno? Comparar entrega diferida, buzón y compensación según la regla de negocio. | Propuesta |
+| 04 · Timeouts | ¿Cómo distinguir una respuesta tardía de un rechazo definitivo y reconciliar el estado? | Propuesta |
+| 05 · Coreografía | ¿Cómo cambia la coordinación al distribuir eventos a varios consumidores? Evaluar SNS y EventBridge. | Propuesta |
+| 06 · Event Sourcing y CQRS | ¿Se puede reconstruir el estado y recuperar una proyección atrasada? | Propuesta |
+| 07 · Concurrencia | ¿Qué ocurre cuando varios participantes modifican el mismo recurso en una raid? Comparar control optimista, escrituras atómicas y serialización. | Propuesta |
 
-Consulta [la especificación del laboratorio y sus diagramas C4](distributed_realms_plan.md) para conocer los contratos, garantías, experimentos y arquitectura acordados.
+### Despliegue y evolución del sistema
+
+Estas líneas quedan para después de los experimentos de consistencia. La contenerización se evaluará cuando sea necesaria para estudiar despliegues, sin abrir una fase 1.2.
+
+- **AWS emulado e infraestructura como código.** Reproducir un entorno en Floci, probar permisos por servicio y evaluar despliegues independientes. Considerar OpenTofu, Terraform o AWS CDK tras verificar la cobertura del emulador.
+- **CI/CD local y GitOps.** Empezar por una integración continua sencilla que compile y ejecute las pruebas localmente. Después, evaluar un registro local, kind o k3d, Helm y Argo CD o equivalentes. Desplegar y revertir versiones con sagas en curso y mensajes pendientes. Medir compatibilidad de contratos, pérdida de resultados y efectos duplicados. Priorizar ejecución local sin depender de recursos cloud de pago.
+
+Las herramientas son candidatas. Cada fase requiere validar su alcance antes de implementar.
