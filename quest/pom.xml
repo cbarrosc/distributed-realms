@@ -1,0 +1,24 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>lab</groupId>
+    <artifactId>realms</artifactId>
+    <version>1</version>
+  </parent>
+  <artifactId>quest</artifactId>
+  <dependencies>
+    <dependency>
+      <groupId>lab</groupId>
+      <artifactId>common</artifactId>
+      <version>1</version>
+    </dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>
