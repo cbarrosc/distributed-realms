@@ -9,10 +9,8 @@ import static lab.Event.Kind.*;
 @SpringBootApplication
 @RestController
 public class Hero extends Participant {
-    public static void main(String[] args) {
-        var app = new SpringApplication(Hero.class);
-        app.setDefaultProperties(Map.of("server.port", "8081", "server.address", "127.0.0.1"));
-        app.run(args);
+    static void main(String[] args) {
+        SpringApplication.run(Hero.class, args);
     }
 
     public Hero(Bus bus) {
